@@ -1,8 +1,8 @@
-const CACHE_NAME = 'solomind-v5';
+const CACHE_NAME = 'solomind-v6';
 const ASSETS = [
   './',
   './index.html',
-  './styles.css?v=5',
+  './styles.css?v=6',
   './app.js?v=5',
   './articles.json',
   './manifest.webmanifest',
