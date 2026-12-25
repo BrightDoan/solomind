@@ -140,9 +140,17 @@
   /* ==================== NAVIGATION ==================== */
   function navigate(viewName) {
     window.scrollTo(0, 0);
-    document.querySelectorAll('.view').forEach((v) => v.classList.remove('is-active'));
-    const target = $(`view-${viewName}`);
-    if (target) target.classList.add('is-active');
+    document.documentElement.scrollTop = 0;
+    document.body.scrollTop = 0;
+    const shell = $('appShell');
+    if (shell) shell.scrollTop = 0;
+
+    document.querySelectorAll('.view').forEach((v) => {
+      const active = v.id === `view-${viewName}`;
+      v.classList.toggle('is-active', active);
+      v.setAttribute('aria-hidden', active ? 'false' : 'true');
+      v.inert = !active;
+    });
     currentView = viewName;
 
     if (viewName === 'practice') {
@@ -180,7 +188,7 @@
 
   function getInitials(name) {
     const parts = (name || 'SM').trim().split(/\s+/);
-    if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+    if (parts.length === 1) return parts[0].slice(0, 1).toUpperCase();
     return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
   }
 
