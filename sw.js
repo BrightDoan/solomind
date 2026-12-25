@@ -1,4 +1,4 @@
-const CACHE_NAME = 'solomind-v2';
+const CACHE_NAME = 'solomind-v3';
 const ASSETS = [
   './',
   './index.html',

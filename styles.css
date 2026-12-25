@@ -596,14 +596,17 @@ button {
   border: none;
   outline: none;
   background: transparent;
-  font-size: 14.5px;
+  font-size: 16px;
   color: var(--ink-primary);
   resize: none;
   min-height: 26px;
-  max-height: 80px;
+  max-height: 88px;
   line-height: 1.4;
   padding: 0 4px;
+  overflow-y: auto;
+  scrollbar-width: none;
 }
+.prompt-dock-input::-webkit-scrollbar { display: none; }
 
 .prompt-dock-input::placeholder {
   color: var(--ink-muted);
@@ -1520,21 +1523,31 @@ button {
   color: inherit;
 }
 
+.markdown-body .table-scroll {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  margin: 16px 0;
+  border-radius: 14px;
+  box-shadow: var(--shadow-xs);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+}
+
 .markdown-body table {
   width: 100%;
   border-collapse: collapse;
-  margin: 16px 0;
+  margin: 0;
   font-size: 13px;
   background: var(--bg-surface);
-  border-radius: 14px;
-  overflow: hidden;
-  box-shadow: var(--shadow-xs);
 }
 
 .markdown-body th, .markdown-body td {
   padding: 9px 11px;
   text-align: left;
   border-bottom: 1px solid var(--border-subtle);
+  min-width: 112px;
+  vertical-align: top;
 }
 
 .markdown-body th {

@@ -139,6 +139,7 @@
 
   /* ==================== NAVIGATION ==================== */
   function navigate(viewName) {
+    window.scrollTo(0, 0);
     document.querySelectorAll('.view').forEach((v) => v.classList.remove('is-active'));
     const target = $(`view-${viewName}`);
     if (target) target.classList.add('is-active');
@@ -932,7 +933,7 @@ Dựa trên thư viện bài học sau khi phù hợp:\n\n${contextText}`;
           rows.push(parseRow(lines[i]));
           i++;
         }
-        html += `<table><thead><tr>${headers.map((h) => `<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((c) => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+        html += `<div class="table-scroll"><table><thead><tr>${headers.map((h) => `<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((c) => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
         continue;
       }
 
