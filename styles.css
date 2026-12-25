@@ -1803,3 +1803,84 @@ button {
   opacity: 1;
   transform: translateX(-50%) translateY(0);
 }
+
+/* ==================== iPHONE 12 & iOS SAFARI PWA OPTIMIZATIONS ==================== */
+/* Prevent iOS Safari input auto-zoom (requires >= 16px on focused fields) */
+input, textarea, select,
+.prompt-dock-input,
+.practice-textarea,
+.chat-input-field,
+.search-box input,
+.form-input,
+.form-select {
+  font-size: 16px;
+}
+
+/* Smooth native iOS momentum scrolling & prevent flexbox scroll clipping */
+.home-scroll,
+.practice-body,
+.chat-messages,
+.library-list,
+.reader-scroll,
+.sheet-panel,
+.quick-rail,
+.chat-suggestions,
+.filter-pills {
+  min-height: 0;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Full-bleed native fit on iPhone 12 (390x844) & narrow mobile viewports */
+@media (max-width: 519px) {
+  html, body {
+    background: var(--bg-canvas);
+    height: 100%;
+    height: -webkit-fill-available;
+    overflow: hidden;
+    position: fixed;
+    inset: 0;
+  }
+  .app-shell {
+    max-width: 100%;
+    height: 100dvh;
+    min-height: -webkit-fill-available;
+    border-radius: 0;
+  }
+  .topbar {
+    padding: 12px 18px 8px;
+  }
+  .icon-btn {
+    width: 42px;
+    height: 42px;
+  }
+  .home-scroll {
+    padding: 2px 18px 14px;
+  }
+  .quick-rail {
+    margin: 0 -18px;
+    padding: 2px 18px 10px;
+  }
+  .quick-card {
+    flex: 0 0 152px;
+  }
+  .home-dock-wrap {
+    padding: 6px 14px calc(12px + var(--safe-bottom));
+  }
+  .chat-bottom {
+    padding: 4px 14px calc(12px + var(--safe-bottom));
+  }
+  .btn-pill-dark,
+  .btn-pill-soft {
+    min-height: 42px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+}
+
+/* Prevent accidental text selection on UI chrome while keeping article/chat selectable */
+.topbar, .orb-wrap, .quick-card, .daily-strip, .practice-controls, .filter-pills, .chat-suggestions {
+  -webkit-user-select: none;
+  user-select: none;
+}
+

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'solomind-v1';
+const CACHE_NAME = 'solomind-v2';
 const ASSETS = [
   './',
   './index.html',
@@ -6,7 +6,9 @@ const ASSETS = [
   './app.js',
   './articles.json',
   './manifest.webmanifest',
-  './icon.svg'
+  './icon.svg',
+  './apple-touch-icon.png',
+  './icon-512.png'
 ];
 
 self.addEventListener('install', (event) => {

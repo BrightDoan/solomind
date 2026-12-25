@@ -1259,6 +1259,10 @@ Dựa trên thư viện bài học sau khi phù hợp:\n\n${contextText}`;
   }
 
   async function init() {
+    // Lock iOS Safari pinch-zoom (double-tap zoom is disabled via CSS touch-action: manipulation)
+    document.addEventListener('gesturestart', (e) => e.preventDefault(), { passive: false });
+    document.addEventListener('gesturechange', (e) => e.preventDefault(), { passive: false });
+
     bindEvents();
     try {
       const res = await fetch('./articles.json');
