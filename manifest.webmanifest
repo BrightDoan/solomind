@@ -1,0 +1,20 @@
+{
+  "name": "SoloMind — Luyện Tư Duy Phản Biện",
+  "short_name": "SoloMind",
+  "description": "Ứng dụng luyện tư duy phản biện, làm việc độc lập và thực hành có bằng chứng.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#EFEFE9",
+  "theme_color": "#EFEFE9",
+  "lang": "vi",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

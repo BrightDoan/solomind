@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#EFEFE9">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="SoloMind">
+  <meta name="description" content="Ứng dụng luyện tư duy phản biện, làm việc độc lập và thực hành có bằng chứng với huấn luyện viên AI.">
+  <title>SoloMind — Luyện Tư Duy Phản Biện</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="./icon.svg">
+  <link rel="apple-touch-icon" href="./icon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="app-shell" id="appShell">
+
+    <!-- ==================== VIEW 1: HOME ==================== -->
+    <section class="view is-active" id="view-home" aria-label="Trang chủ">
+      <header class="topbar">
+        <button class="profile-chip" id="btnOpenSettingsFromProfile" aria-label="Cài đặt hồ sơ">
+          <div class="avatar-circle" id="userAvatarInitials">SM</div>
+          <div class="greeting-meta">
+            <span class="greeting-sub" id="greetingTime">Chào buổi sáng</span>
+            <span class="greeting-name" id="greetingUserName">Bạn</span>
+          </div>
+        </button>
+        <div class="topbar-actions">
+          <button class="icon-btn" id="btnOpenProgress" aria-label="Tiến độ và chuỗi ngày">
+            <svg viewBox="0 0 24 24"><path d="M12 2c.5 4-2.5 6.5-2.5 10a4.5 4.5 0 0 0 9 0c0-2.8-1.8-5.3-3.5-7 .2 1.8-.8 3-2 3.5.5-2.2 0-4.5-1-6.5Z"/><path d="M9.5 12c-1.5 1.2-2.5 2.7-2.5 4.5A5 5 0 0 0 12 21"/></svg>
+            <span class="streak-badge-dot" id="streakDot" hidden></span>
+          </button>
+          <button class="icon-btn" id="btnOpenLibraryTop" aria-label="Thư viện bài học">
+            <svg viewBox="0 0 24 24"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="15" y2="12"/><line x1="4" y1="17" x2="18" y2="17"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <div class="home-scroll">
+        <div class="hero-stage">
+          <div class="orb-wrap" id="heroOrbTrigger" role="button" tabindex="0" aria-label="Bắt đầu luyện phản biện hôm nay">
+            <div class="orb-aura"></div>
+            <div class="aira-orb"></div>
+          </div>
+
+          <button class="status-pill" id="homeStatusPill">
+            <span class="ember-dot is-pulsing"></span>
+            <span id="homeStatusText">Aira sẵn sàng · 29 bài học</span>
+          </button>
+
+          <h1 class="hero-headline">
+            Hôm nay bạn muốn
+            <span class="muted-line">phản biện điều gì?</span>
+          </h1>
+          <p class="hero-sub">
+            Luyện tư duy độc lập từ tình huống thực tế đến cách làm và bằng chứng kiểm tra.
+          </p>
+        </div>
+
+        <div class="section-row">
+          <span class="section-title">Bắt đầu nhanh</span>
+          <button class="section-link" id="btnSeeAllArticles">Xem tất cả (29)</button>
+        </div>
+
+        <div class="quick-rail" id="quickStartRail" aria-label="Bài học gợi ý"></div>
+
+        <button class="daily-strip" id="btnStartDailyPractice">
+          <div class="daily-strip-left">
+            <span class="daily-strip-kicker">
+              <span class="ember-dot"></span>
+              <span id="dailyKickerText">Bài tập phản biện hôm nay</span>
+            </span>
+            <span class="daily-strip-title" id="dailyStripTitle">Đang tải câu hỏi hôm nay...</span>
+          </div>
+          <span class="daily-strip-btn" id="dailyStripBtnLabel">Luyện ngay</span>
+        </button>
+      </div>
+
+      <div class="home-dock-wrap">
+        <div class="prompt-dock">
+          <textarea
+            id="homePromptInput"
+            class="prompt-dock-input"
+            rows="1"
+            placeholder="Hỏi huấn luyện viên hoặc dán tình huống của bạn..."
+          ></textarea>
+          <div class="prompt-dock-bar">
+            <div class="dock-left">
+              <button class="dock-mini-btn" id="btnPickArticleContext" title="Chọn bài viết làm ngữ cảnh" aria-label="Chọn bài viết">
+                <svg viewBox="0 0 24 24"><path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>
+              </button>
+              <button class="mode-pill" id="btnHomeModelPill">
+                <span class="mode-spark">✦</span>
+                <span id="homeModelLabel">Phản biện</span>
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+            </div>
+            <button class="send-circle-btn" id="btnHomeSendOrVoice" aria-label="Bắt đầu luyện hoặc gửi câu hỏi">
+              <svg id="homeActionIcon" viewBox="0 0 24 24"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: PRACTICE / VOICE MODE ==================== -->
+    <section class="view" id="view-practice" aria-label="Thực hành phản biện">
+      <header class="topbar">
+        <button class="icon-btn" data-nav="home" aria-label="Quay lại">
+          <svg viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg>
+        </button>
+        <div class="status-pill">
+          <span class="ember-dot is-pulsing"></span>
+          <span>Luyện phản biện</span>
+          <span id="practiceTimer" style="color: var(--ink-muted); font-family: var(--font-mono); font-size: 11.5px;">00:00</span>
+        </div>
+        <button class="icon-btn" id="btnNextDrill" title="Đổi câu hỏi khác" aria-label="Đổi câu hỏi">
+          <svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
+        </button>
+      </header>
+
+      <div class="practice-body">
+        <div class="practice-kicker" id="practiceStateLabel">Aira đang lắng nghe lập luận của bạn...</div>
+        <h2 class="practice-prompt-text" id="practicePromptText">
+          Đang tải tình huống...
+        </h2>
+        <button class="practice-source-chip" id="practiceSourceChip">
+          <span id="practiceSourceLabel">Chủ đề</span>
+        </button>
+
+        <div class="dot-sphere-stage">
+          <canvas id="dotMatrixCanvas" width="428" height="428"></canvas>
+          <div class="waveform-bars" id="waveformBars" aria-hidden="true"></div>
+        </div>
+
+        <div class="practice-transcript-preview" id="practiceTranscriptPreview"></div>
+
+        <div class="practice-answer-box" id="practiceAnswerBox">
+          <textarea
+            id="practiceAnswerInput"
+            class="practice-textarea"
+            placeholder="Viết lập luận, giả thuyết hoặc bước kiểm tra đầu tiên của bạn..."
+          ></textarea>
+        </div>
+
+        <div class="practice-controls">
+          <button class="ctrl-side-btn" id="btnTogglePracticeKeyboard" title="Gõ câu trả lời" aria-label="Chuyển sang gõ văn bản">
+            <svg viewBox="0 0 24 24"><rect width="20" height="14" x="2" y="5" rx="2"/><path d="M6 9h.01M10 9h.01M14 9h.01M18 9h.01M8 13h8"/></svg>
+          </button>
+          <button class="ctrl-mic-btn" id="btnPracticeMic" title="Nói lập luận bằng giọng nói" aria-label="Ghi âm giọng nói">
+            <svg viewBox="0 0 24 24"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg>
+          </button>
+          <button class="ctrl-side-btn" id="btnSubmitPractice" title="Gửi cho Aira phản biện" aria-label="Gửi lập luận">
+            <svg viewBox="0 0 24 24"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: AI COACH CHAT ==================== -->
+    <section class="view" id="view-chat" aria-label="Huấn luyện viên AI">
+      <header class="topbar">
+        <button class="icon-btn" data-nav="home" aria-label="Quay lại">
+          <svg viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg>
+        </button>
+        <div class="chat-header-center">
+          <div class="mini-orb"></div>
+          <div class="chat-header-info">
+            <span class="chat-header-name">Aira</span>
+            <span class="chat-header-status">
+              <span class="ember-dot"></span>
+              <span id="chatStatusSub">Huấn luyện viên phản biện</span>
+            </span>
+          </div>
+        </div>
+        <button class="icon-btn" id="btnChatSettings" aria-label="Cài đặt AI và API Key">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg>
+        </button>
+      </header>
+
+      <div class="chat-messages" id="chatMessages"></div>
+
+      <div class="chat-bottom">
+        <div class="chat-suggestions" id="chatSuggestions">
+          <button class="suggestion-chip" data-prompt="Hãy chỉ ra điểm mù hoặc giả định ngầm trong tình huống này.">Tìm điểm mù</button>
+          <button class="suggestion-chip" data-prompt="Đưa cho tôi một tình huống thực tế khó để tôi thử phản biện.">Tình huống thực tế</button>
+          <button class="suggestion-chip" data-prompt="Tóm tắt 3 bước hành động kiểm chứng trong tuần này.">3 bước tuần này</button>
+        </div>
+        <div class="chat-input-pill">
+          <button class="dock-mini-btn" id="btnChatAttachArticle" title="Đính kèm bài viết" aria-label="Đính kèm bài viết">
+            <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          </button>
+          <input type="text" id="chatInput" class="chat-input-field" placeholder="Hỏi Aira hoặc phản biện lại...">
+          <button class="send-circle-btn" id="btnChatSend" aria-label="Gửi tin nhắn">
+            <svg viewBox="0 0 24 24"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 4: LIBRARY ==================== -->
+    <section class="view" id="view-library" aria-label="Thư viện bài học">
+      <header class="topbar">
+        <button class="icon-btn" data-nav="home" aria-label="Quay lại">
+          <svg viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg>
+        </button>
+        <div class="status-pill">
+          <span id="libraryHeaderCount">Thư viện · 29 bài</span>
+        </div>
+        <button class="icon-btn" id="btnLibraryProgress" aria-label="Tiến độ học">
+          <svg viewBox="0 0 24 24"><path d="M12 2c.5 4-2.5 6.5-2.5 10a4.5 4.5 0 0 0 9 0c0-2.8-1.8-5.3-3.5-7 .2 1.8-.8 3-2 3.5.5-2.2 0-4.5-1-6.5Z"/></svg>
+        </button>
+      </header>
+
+      <div class="library-head">
+        <div class="search-box">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input type="search" id="librarySearch" placeholder="Tìm bài học, kỹ năng, thẻ #...">
+        </div>
+        <div class="filter-pills" id="libraryFilters"></div>
+      </div>
+
+      <div class="library-list" id="libraryList"></div>
+    </section>
+
+    <!-- ==================== VIEW 5: ARTICLE READER ==================== -->
+    <section class="view" id="view-reader" aria-label="Đọc bài học">
+      <header class="topbar">
+        <button class="icon-btn" id="btnReaderBack" aria-label="Quay lại">
+          <svg viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg>
+        </button>
+        <div class="status-pill" id="readerStatusPill">
+          <span id="readerReadTime">7 phút đọc</span>
+        </div>
+        <button class="icon-btn" id="btnToggleReadTop" title="Đánh dấu đã đọc" aria-label="Đánh dấu đã đọc">
+          <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+        </button>
+      </header>
+      <div class="reader-progress-track"><div class="reader-progress-bar" id="readerProgressBar"></div></div>
+      <div class="reader-scroll" id="readerScroll">
+        <div class="reader-kicker" id="readerKicker"></div>
+        <h1 class="reader-title" id="readerTitle"></h1>
+        <p class="reader-desc" id="readerDesc"></p>
+        <article class="markdown-body" id="readerBody"></article>
+
+        <div class="reader-action-card">
+          <div class="reader-action-title">Biến bài đọc thành năng lực thực tế</div>
+          <div class="reader-action-sub" id="readerActionSub">Đánh dấu hoàn thành hoặc luyện phản biện ngay với Aira dựa trên tình huống của bài này.</div>
+          <div class="reader-action-btns">
+            <button class="btn-pill-dark" id="btnReaderPracticeAI">Phản biện với Aira</button>
+            <button class="btn-pill-soft" id="btnReaderMarkDone">Đánh dấu đã đọc</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SHEET: PROGRESS & STREAK ==================== -->
+    <div class="sheet-backdrop" id="sheetProgress">
+      <div class="sheet-panel">
+        <div class="sheet-handle"></div>
+        <div class="sheet-head">
+          <span class="sheet-title">Tiến độ & Chuỗi ngày</span>
+          <button class="icon-btn" data-close-sheet="sheetProgress" aria-label="Đóng">
+            <svg viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
+          </button>
+        </div>
+
+        <div class="stat-grid">
+          <div class="stat-card">
+            <div class="stat-val" id="statStreak">0</div>
+            <div class="stat-lbl">Chuỗi ngày</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-val" id="statRead">0/29</div>
+            <div class="stat-lbl">Bài đã đọc</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-val" id="statDrills">0</div>
+            <div class="stat-lbl">Lần thực hành</div>
+          </div>
+        </div>
+
+        <div class="week-dots-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span class="section-title">7 ngày gần đây</span>
+            <span style="font-size:12px;color:var(--ink-muted);" id="statBestStreak">Kỷ lục: 0 ngày</span>
+          </div>
+          <div class="week-dots-row" id="weekDotsRow"></div>
+        </div>
+
+        <div class="cat-progress-list" id="catProgressList"></div>
+      </div>
+    </div>
+
+    <!-- ==================== SHEET: AI & PROFILE SETTINGS ==================== -->
+    <div class="sheet-backdrop" id="sheetSettings">
+      <div class="sheet-panel">
+        <div class="sheet-handle"></div>
+        <div class="sheet-head">
+          <span class="sheet-title">Cài đặt Aira & Hồ sơ</span>
+          <button class="icon-btn" data-close-sheet="sheetSettings" aria-label="Đóng">
+            <svg viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
+          </button>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="inputUserName">Tên hiển thị</label>
+          <input type="text" id="inputUserName" class="form-input" placeholder="Ví dụ: Minh">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="selectProvider">Chế độ Huấn luyện viên AI</label>
+          <select id="selectProvider" class="form-select">
+            <option value="offline">Socratic Nội bộ (Miễn phí, không cần API key)</option>
+            <option value="gemini">Google Gemini API (gemini-2.5-flash)</option>
+            <option value="openai">OpenAI / Tương thích OpenAI (gpt-4o-mini)</option>
+          </select>
+          <div class="form-hint">API key chỉ lưu cục bộ trên trình duyệt của bạn (localStorage), không gửi qua máy chủ trung gian.</div>
+        </div>
+
+        <div class="form-group" id="groupApiKey" hidden>
+          <label class="form-label" for="inputApiKey">API Key</label>
+          <input type="password" id="inputApiKey" class="form-input" placeholder="Dán API key của bạn...">
+        </div>
+
+        <div class="form-group" id="groupModelName" hidden>
+          <label class="form-label" for="inputModelName">Tên Model (tùy chọn)</label>
+          <input type="text" id="inputModelName" class="form-input" placeholder="gemini-2.5-flash">
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px;">
+          <button class="btn-pill-soft" id="btnClearChat">Xóa lịch sử chat</button>
+          <button class="btn-pill-dark" id="btnSaveSettings">Lưu cài đặt</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+  </div>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>
